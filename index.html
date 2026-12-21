@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Jade</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #dcd0f2 0%, #cbb8ec 55%, #cce5d6 100%);
+      color: #2f233d;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #fcfaff;
+      border: 1px solid #d8c8ed;
+      border-top: 6px solid #764ba2;
+      max-width: 540px;
+      width: 100%;
+      min-height: 350px;
+      padding: 40px 30px;
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(74, 44, 112, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Progress Bar & Page Number */
+    .header-meta {
+      margin-bottom: 24px;
+    }
+
+    .page-indicator {
+      font-family: sans-serif;
+      font-size: 0.78rem;
+      color: #7c6796;
+      text-align: right;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 5px;
+      background: #ebe2f7;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #764ba2 0%, #529471 100%);
+      transition: width 0.5s ease;
+    }
+
+    /* Page Content with Smooth Disappear/Appear Transition */
+    .page-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .page-content.fading-out {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      color: #5b348c;
+      font-size: 1.9rem;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 1.12rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+      color: #362945;
+    }
+
+    .center-text {
+      text-align: center;
+    }
+
+    .highlight-name {
+      color: #5b348c;
+      font-size: 1.75rem;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .subtitle-green {
+      color: #457d5f;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .question-box {
+      color: #4a2875;
+      font-size: 1.35rem;
+      font-weight: bold;
+      line-height: 1.6;
+      padding: 20px 22px;
+      background: linear-gradient(135deg, #f3ecfc 0%, #ebf6f0 100%);
+      border-left: 5px solid #529471;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(91, 52, 140, 0.08);
+    }
+
+    /* Navigation Buttons */
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+    }
+
+    button {
+      font-family: 'Georgia', serif;
+      cursor: pointer;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 26px;
+      font-size: 0.98rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #6e42a3 0%, #4e8c6a 100%);
+      color: #ffffff;
+      font-weight: bold;
+      margin-left: auto;
+      box-shadow: 0 6px 16px rgba(91, 52, 140, 0.25);
+    }
+
+    .btn-next:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-back {
+      background: #f3ecfc;
+      color: #6b4c91;
+      border: 1px solid #d5c2eb;
+      padding: 10px 20px;
+    }
+
+    .btn-back:hover {
+      background: #e8dbfa;
+      color: #4a2875;
+    }
+
+    /* Subtle Music Toggle */
+    #musicBtn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #fcfaff;
+      color: #5b348c;
+      border: 1px solid #c9b2e6;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-meta">
+      <div class="page-indicator" id="pageIndicator">1 / 10</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="page-content" id="pageContent">
+      <!-- Page 1 -->
+      <div class="page active" id="page1">
+        <h1>Hi Jade!</h1>
+        <p>I made this so I could say something properly, without rushing or getting tongue-tied.</p>
+        <p class="subtitle-green">Take your time reading each page.</p>
+      </div>
+
+      <!-- Page 2 -->
+      <div class="page" id="page2">
+        <p>I know it has been a long time since everything started, and after all the back-and-forths, I realized na I need to be serious about us.</p>
+        <p>I'm not saying I wasn't serious about what happened in the past, just that I was unsure before about kung unsaon nako pagpanindig ani.</p>
+      </div>
+
+      <!-- Page 3 -->
+      <div class="page" id="page3">
+        <p>Before I messaged you back in October, I had a lot of realizations, and one of those was about us.</p>
+        <p>Everything came down to one thing: if I were to reach out again, I had to commit to it seriously, this time with full conviction.</p>
+      </div>
+
+      <!-- Page 4 -->
+      <div class="page" id="page4">
+        <p>Even saying this to you was supposed to happen in person and dugay na unta, pero mas mahimo kong non-verbal every time magtapad ta, so dili nako masulti.</p>
+        <p>That is my fault, and I'm sorry. Dili na unta ko ganahan nga padugayan pa ni, so I'm starting by saying it here.</p>
+      </div>
+
+      <!-- Page 5 -->
+      <div class="page center-text" id="page5">
+        <p style="font-size: 1.3rem; color: #6e42a3; font-style: italic;">So, yeah...</p>
+      </div>
+
+      <!-- Page 6 -->
+      <div class="page center-text" id="page6">
+        <p class="highlight-name">Jade.</p>
+        <p style="font-size: 1.3rem;">Okay ug pwede pa ba?</p>
+      </div>
+
+      <!-- Page 7 -->
+      <div class="page" id="page7">
+        <p>Is it okay if I want what we have to become more than what it is right now?</p>
+        <p>It doesn't, and won't, matter how long it takes, as long as we are moving forward from where we are right now.</p>
+      </div>
+
+      <!-- Page 8 -->
+      <div class="page center-text" id="page8">
+        <p style="font-size: 1.28rem; color: #4a2875;">Would you allow me the chance to get to know you even more?</p>
+      </div>
+
+      <!-- Page 9 -->
+      <div class="page" id="page9">
+        <p class="highlight-name">Jade.</p>
+        <div class="question-box">Will you allow me to court you?</div>
+      </div>
+
+      <!-- Page 10 -->
+      <div class="page" id="page10">
+        <p>I don't know any other way to say it. I just wanted to be honest about what I truly feel.</p>
+        <p>And no need to answer dayon. I am asking you here first, pero I will still ask you again in person para serious jud, so I want to give you time to really think it through without any pressure.</p>
+        <p>How you decide is completely up to you, and I hope the Lord guides you in every step of it.</p>
+        <p>That's all. Kato ra.</p>
+        <p style="color: #457d5f; font-weight: bold; margin-top: 16px;">Take care sa inyong travel! Advance Merry Christmas and Happy New Year.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" id="backBtn" onclick="changePage(-1)" style="visibility: hidden;">Back</button>
+      <button class="btn-next" id="nextBtn" onclick="changePage(1)">Start</button>
+    </div>
+  </div>
+
+  <!-- Optional Background Song -->
+  <audio id="bgMusic" src="song.mp3" loop></audio>
+  <button id="musicBtn" onclick="toggleMusic()">Pause Music</button>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 10;
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const pageContent = document.getElementById('pageContent');
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function changePage(direction) {
+      const targetPage = currentPage + direction;
+      if (targetPage < 1 || targetPage > totalPages) return;
+
+      if (currentPage === 1 && direction === 1) {
+        music.play().then(() => {
+          musicBtn.style.display = 'block';
+        }).catch(() => {});
+      }
+
+      pageContent.classList.add('fading-out');
+
+      setTimeout(() => {
+        document.getElementById('page' + currentPage).classList.remove('active');
+        currentPage = targetPage;
+        document.getElementById('page' + currentPage).classList.add('active');
+
+        document.getElementById('pageIndicator').textContent = currentPage + ' / ' + totalPages;
+        document.getElementById('progressFill').style.width = ((currentPage / totalPages) * 100) + '%';
+
+        backBtn.style.visibility = currentPage === 1 ? 'hidden' : 'visible';
+        if (currentPage === 1) {
+          nextBtn.textContent = 'Start';
+          nextBtn.style.display = 'inline-block';
+        } else if (currentPage === totalPages) {
+          nextBtn.style.display = 'none';
+        } else {
+          nextBtn.textContent = 'Next';
+          nextBtn.style.display = 'inline-block';
+        }
+
+        pageContent.classList.remove('fading-out');
+      }, 320);
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+        musicBtn.textContent = 'Pause Music';
+      } else {
+        music.pause();
+        musicBtn.textContent = 'Play Music';
+      }
+    }
+  </script>
+
+</body>
+</html>
